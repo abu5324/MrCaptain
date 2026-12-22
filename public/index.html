@@ -5,46 +5,67 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#07111f" />
-  <title>MrCaptain</title>
-  <link rel="icon"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='215 215 530 530'%3E%3Crect x='215' y='215' width='530' height='530' rx='70' fill='black'/%3E%3Cg fill='white'%3E%3Cpath d='M264 355L470 237L470 722L430 699L430 310L387 335L387 675L347 652L347 355L305 378L305 628L264 605Z'/%3E%3Cpath fill-rule='evenodd' d='M490 237L695 355L695 388L652 413L695 440L695 468L653 468L653 441L608 416L532 457L532 468L490 468Z M532 310L532 410L615 362Z'/%3E%3Cpath d='M490 490L695 490L695 565L653 565L653 530L532 530L532 648L618 605L690 605L490 722Z'/%3E%3C/g%3E%3C/svg%3E" />
+  <title>Hexa's Strangers</title>
+  <link rel="icon" href="logo.png" />
   <script>
     try {
-      if (localStorage.getItem("mc_theme") === "light") {
+      if (localStorage.getItem("ha_theme") === "light") {
         document.documentElement.setAttribute("data-theme", "light");
       }
     } catch (e) { }
   </script>
   <link rel="stylesheet" href="style.css" />
+  <style>
+    .card {
+      width: min(560px, 94vw) !important;
+      max-width: 560px !important;
+      padding: 36px 34px !important;
+      box-sizing: border-box !important;
+    }
+
+    .card .logo {
+      width: 240px !important;
+      height: auto !important;
+      max-width: 80% !important;
+      object-fit: contain !important;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .chat-box {
+      width: min(760px, 96vw) !important;
+      max-width: 760px !important;
+    }
+
+    .brand-sm .logo.sm {
+      width: 110px !important;
+      height: auto !important;
+      object-fit: contain !important;
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 26px 20px !important;
+      }
+
+      .card .logo {
+        width: 190px !important;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-  <!-- MRC হেক্সাগন লোগো -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="logo" viewBox="215 215 530 530">
-      <rect x="215" y="215" width="530" height="530" rx="70" fill="#000" stroke="#24457a" stroke-width="6" />
-      <g fill="#fff">
-        <path d="M264 355L470 237L470 722L430 699L430 310L387 335L387 675L347 652L347 355L305 378L305 628L264 605Z" />
-        <path fill-rule="evenodd"
-          d="M490 237L695 355L695 388L652 413L695 440L695 468L653 468L653 441L608 416L532 457L532 468L490 468Z M532 310L532 410L615 362Z" />
-        <path d="M490 490L695 490L695 565L653 565L653 530L532 530L532 648L618 605L690 605L490 722Z" />
-      </g>
-    </symbol>
-  </svg>
-
-  <!-- হোম স্ক্রিন -->
   <div id="home" class="screen">
     <div class="top-bar">
-      <button class="theme-btn icon-btn" type="button">☀️</button>
+      <button class="theme-btn icon-btn" type="button">☀</button>
       <button class="lang-btn" type="button">English</button>
     </div>
 
     <div class="card">
-      <svg class="logo" role="img" aria-label="MrCaptain logo">
-        <use href="#logo" />
-      </svg>
-      <h1>MrCaptain</h1>
+      <img class="logo" src="logo.png" alt="Hexa's Strangers logo" />
+      <h1>Hexa's Strangers</h1>
       <p class="tagline" data-i18n="tagline"></p>
 
       <div class="stats">
@@ -77,28 +98,27 @@
       <button id="startBtn" disabled data-i18n="start"></button>
 
       <div class="footer">
-        <span data-i18n="founder"></span>:
-        <strong data-i18n="founder_name"></strong>
+        <div>Powered by <strong>SP-145</strong></div>
+        <div style="margin-top:8px;">Founder &amp; CEO</div>
+        <strong>Abu Bakar Siddique</strong>
+        <div style="margin-top:8px;">© Hexa's. All rights reserved.</div>
       </div>
     </div>
   </div>
 
-  <!-- চ্যাট স্ক্রিন -->
   <div id="chat" class="screen hidden">
     <div class="chat-box" id="chatBox">
       <div class="chat-header">
         <div class="brand-sm">
-          <svg class="logo sm" role="img" aria-label="MrCaptain logo">
-            <use href="#logo" />
-          </svg>
+          <img class="logo sm" src="logo.png" alt="Hexa's Strangers logo" />
           <div class="brand-text">
-            <div class="brand-name">MrCaptain</div>
+            <div class="brand-name">Hexa's Strangers</div>
             <div id="status" class="status-line" data-i18n="st_searching"></div>
           </div>
         </div>
         <div class="header-actions">
           <button id="tipsBtn" class="icon-btn" type="button">🛡</button>
-          <button class="theme-btn icon-btn" type="button">☀️</button>
+          <button class="theme-btn icon-btn" type="button">☀</button>
           <button id="soundBtn" class="icon-btn" type="button">🔔</button>
           <button class="lang-btn" type="button">English</button>
         </div>
@@ -124,7 +144,6 @@
         <button id="stopBtn" class="secondary" data-i18n="stop"></button>
       </div>
 
-      <!-- চ্যাট শেষের প্যানেল -->
       <div id="endPanel" class="end-panel hidden">
         <div id="endNote" class="end-note"></div>
         <div id="endInfo" class="end-info hidden"></div>
@@ -137,7 +156,6 @@
     </div>
   </div>
 
-  <!-- রিপোর্টের কারণ -->
   <div id="reportModal" class="modal hidden">
     <div class="modal-box">
       <h3 data-i18n="report_title"></h3>
@@ -152,7 +170,6 @@
     </div>
   </div>
 
-  <!-- নিরাপত্তা টিপস -->
   <div id="tipsModal" class="modal hidden">
     <div class="modal-box">
       <h3 data-i18n="tips_title"></h3>

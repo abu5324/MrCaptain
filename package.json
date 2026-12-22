@@ -1,13 +1,18 @@
 {
-  "name": "mrcaptain",
+  "name": "hexas-adda",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Hexas Adda - Talk to a stranger, no profile needed. Powered by SP-145",
+  "main": "server.js",
   "scripts": {
-  "start": "node server.js"
-},
-  "keywords": [],
-  "author": "",
+    "start": "node server.js"
+  },
+  "keywords": [
+    "hexas-adda",
+    "anonymous-chat",
+    "stranger-chat",
+    "bangla-chat"
+  ],
+  "author": "SP-145",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
