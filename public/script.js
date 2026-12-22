@@ -1,10 +1,35 @@
-const socket = io();
+// ---------- ক্লায়েন্ট আইডি (ব্যান চেনার জন্য, নাম বা তথ্য নয়) ----------
+function getCid() {
+  let id = null;
+  try { id = localStorage.getItem("mc_cid"); } catch (e) {}
+  if (!id || !/^[A-Za-z0-9_-]{8,64}$/.test(id)) {
+    id = (window.crypto && crypto.randomUUID)
+      ? crypto.randomUUID()
+      : Date.now().toString(36) + Math.random().toString(36).slice(2, 12);
+    try { localStorage.setItem("mc_cid", id); } catch (e) {}
+  }
+  return id;
+}
+
+const socket = io({ auth: { cid: getCid() } });
 
 // ---------- ভাষা (বাংলা / English) ----------
 const T = {
   bn: {
     tagline: "প্রোফাইল ছাড়াই অচেনা কারও সাথে কথা বলুন",
-    online: "🟢 অনলাইন:",
+    stat_online: "🟢 অনলাইন",
+    stat_chatting: "💬 চ্যাটে আছেন",
+    stat_waiting: "⏳ অপেক্ষায়",
+    topics_title: "🎯 পছন্দের টপিক (ঐচ্ছিক)",
+    topics_hint: "সর্বোচ্চ ৩টি বাছুন। একই টপিকের কাউকে আগে খোঁজা হবে, না পেলে ১২ সেকেন্ড পর যে কারও সাথে যুক্ত হবেন। কিছু না বাছলে যে কারও সাথে যুক্ত হবেন।",
+    tp_music: "🎵 গান",
+    tp_sports: "🏏 খেলাধুলা",
+    tp_movies: "🎬 মুভি/সিরিজ",
+    tp_gaming: "🎮 গেমিং",
+    tp_study: "📚 পড়াশোনা",
+    tp_tech: "💻 প্রযুক্তি",
+    tp_travel: "✈️ ভ্রমণ",
+    tp_food: "🍔 খাবার",
     rules_title: "নিয়মাবলি",
     r1: "ফোন নাম্বার, সোশ্যাল মিডিয়া আইডি বা লিংক শেয়ার করা যাবে না",
     r2: "বিজ্ঞাপন, স্ক্যাম ও বেটিং সাইটের প্রচার নিষিদ্ধ",
@@ -19,17 +44,40 @@ const T = {
     st_connected: "🟢 সংযুক্ত",
     st_ended: "চ্যাট শেষ",
     st_disconnected: "সংযোগ বিচ্ছিন্ন",
+    st_banned: "⛔ সাময়িক ব্যান",
     sys_searching: "অচেনা কাউকে খোঁজা হচ্ছে...",
     sys_matched: "আপনি একজন অচেনা কারও সাথে যুক্ত হয়েছেন। হাই বলুন! 👋",
+    sys_common: "🎯 আপনাদের দুজনের পছন্দ মিলেছে: {topics}",
+    sys_rematched: "🔁 আপনারা আবার যুক্ত হয়েছেন। কথা চালিয়ে যান!",
     sys_hint: "💡 রিঅ্যাকশন দিতে যেকোনো মেসেজে ক্লিক করুন",
-    sys_left: "অপর পাশের জন চলে গেছে। \"পরের জন\" চেপে নতুন কারও সাথে কথা বলুন।",
+    sys_banned: "⛔ বারবার রিপোর্ট হওয়ায় আপনাকে সাময়িকভাবে ব্যান করা হয়েছে। প্রায় {m} মিনিট পরে আবার চেষ্টা করুন।",
     sys_reported: "রিপোর্ট করা হয়েছে। ধন্যবাদ।",
+    sys_reconnected: "সংযোগ ফিরে এসেছে। নতুন চ্যাট শুরু করতে \"পরের জন\" চাপুন।",
+    tips_title: "🛡 নিরাপত্তা টিপস",
+    tip1: "নিজের আসল নাম, ঠিকানা, স্কুল/অফিস বা ছবি শেয়ার করবেন না।",
+    tip2: "কেউ টাকা, মোবাইল ব্যাংকিং নাম্বার বা ওটিপি চাইলে দেবেন না, এটা স্ক্যাম।",
+    tip3: "অচেনা কারও সাথে দেখা করার প্রস্তাবে রাজি হবেন না।",
+    tip4: "কেউ অস্বস্তিকর কথা বললে সাথে সাথে \"রিপোর্ট\" করে \"পরের জন\" চাপুন।",
+    tip5: "কেউ নিজেকে ১৮ বছরের কম বয়সী বললে চ্যাট বন্ধ করে দিন।",
+    tips_ok: "বুঝেছি",
     typing: "অপর পাশের জন লিখছে...",
     placeholder: "মেসেজ লিখুন...",
     send: "পাঠান",
     next: "⏭ পরের জন",
     report: "🚩 রিপোর্ট",
-    stop: "⏹ বন্ধ করুন",
+    stop: "⏹ শেষ করুন",
+    end_note_me: "আপনি চ্যাট শেষ করেছেন।",
+    end_note_end: "অপর পাশের জন চ্যাট শেষ করেছে।",
+    end_note_next: "অপর পাশের জন নতুন কারও সাথে চলে গেছে।",
+    end_note_left: "অপর পাশের জন চলে গেছে।",
+    end_note_banned: "অপর পাশের জনকে সরিয়ে দেওয়া হয়েছে।",
+    rematch: "🔁 আবার কথা বলতে চাই",
+    rematch_sent: "⏳ অনুরোধ পাঠানো হয়েছে",
+    rematch_accept: "✔ রাজি, আবার কথা বলি",
+    rematch_incoming: "অপর পাশের জন আবার কথা বলতে চায়! 💛",
+    rematch_unavail: "অনুরোধের সময় শেষ, অথবা অপর পাশের জন আর নেই।",
+    new_chat: "⏭ নতুন চ্যাট",
+    go_home: "🏠 হোম",
     report_title: "রিপোর্টের কারণ বাছাই করুন",
     rp_spam: "স্প্যাম / বিজ্ঞাপন",
     rp_abuse: "গালিগালাজ / হয়রানি",
@@ -52,7 +100,19 @@ const T = {
   },
   en: {
     tagline: "Talk to a stranger, no profile needed",
-    online: "🟢 Online:",
+    stat_online: "🟢 Online",
+    stat_chatting: "💬 Chatting",
+    stat_waiting: "⏳ Waiting",
+    topics_title: "🎯 Favourite topics (optional)",
+    topics_hint: "Pick up to 3. We look for someone with the same topic first; if nobody is found in 12 seconds you will be connected to anyone. Pick nothing to talk to anyone.",
+    tp_music: "🎵 Music",
+    tp_sports: "🏏 Sports",
+    tp_movies: "🎬 Movies/Series",
+    tp_gaming: "🎮 Gaming",
+    tp_study: "📚 Study",
+    tp_tech: "💻 Tech",
+    tp_travel: "✈️ Travel",
+    tp_food: "🍔 Food",
     rules_title: "Rules",
     r1: "Do not share phone numbers, social media IDs or links",
     r2: "No ads, scams or betting site promotion",
@@ -67,17 +127,40 @@ const T = {
     st_connected: "🟢 Connected",
     st_ended: "Chat ended",
     st_disconnected: "Disconnected",
+    st_banned: "⛔ Temporarily banned",
     sys_searching: "Looking for a stranger...",
     sys_matched: "You are connected to a stranger. Say hi! 👋",
+    sys_common: "🎯 You both like: {topics}",
+    sys_rematched: "🔁 You are connected again. Carry on!",
     sys_hint: "💡 Tap any message to react",
-    sys_left: "The other person has left. Press \"Next\" to talk to someone new.",
+    sys_banned: "⛔ You were temporarily banned after repeated reports. Try again in about {m} minutes.",
     sys_reported: "Reported. Thank you.",
+    sys_reconnected: "Connection is back. Press \"Next\" to start a new chat.",
+    tips_title: "🛡 Safety tips",
+    tip1: "Never share your real name, address, school/workplace or photos.",
+    tip2: "Never give money, mobile banking numbers or OTP codes. That is a scam.",
+    tip3: "Do not agree to meet a stranger.",
+    tip4: "If someone makes you uncomfortable, press \"Report\" and then \"Next\".",
+    tip5: "If someone says they are under 18, end the chat.",
+    tips_ok: "Got it",
     typing: "The other person is typing...",
     placeholder: "Type a message...",
     send: "Send",
     next: "⏭ Next",
     report: "🚩 Report",
-    stop: "⏹ Stop",
+    stop: "⏹ End",
+    end_note_me: "You ended the chat.",
+    end_note_end: "The other person ended the chat.",
+    end_note_next: "The other person moved on to someone new.",
+    end_note_left: "The other person has left.",
+    end_note_banned: "The other person was removed.",
+    rematch: "🔁 Talk again",
+    rematch_sent: "⏳ Request sent",
+    rematch_accept: "✔ Yes, talk again",
+    rematch_incoming: "The other person wants to talk again! 💛",
+    rematch_unavail: "The request time is over, or the other person is gone.",
+    new_chat: "⏭ New chat",
+    go_home: "🏠 Home",
     report_title: "Choose a reason to report",
     rp_spam: "Spam / advertising",
     rp_abuse: "Abuse / harassment",
@@ -100,18 +183,60 @@ const T = {
   },
 };
 
+const TOPICS = ["music", "sports", "movies", "gaming", "study", "tech", "travel", "food"];
+const REACTIONS = ["👍", "❤️", "😂", "😮", "😢", "🙏"];
+const STATUS_RANK = { pending: 0, sent: 1, delivered: 2, seen: 3 };
+const REMATCH_MS = 90 * 1000;
+
 let lang = localStorage.getItem("mc_lang") === "en" ? "en" : "bn";
+let theme = localStorage.getItem("mc_theme") === "light" ? "light" : "dark";
 
 function t(key) {
   return (T[lang] && T[lang][key]) || key;
+}
+function fmt(str, vars) {
+  return str.replace(/\{(\w+)\}/g, (_, k) => (vars && vars[k] != null ? vars[k] : ""));
+}
+function topicLabel(k) {
+  return t("tp_" + k);
+}
+function fmtTime(ts) {
+  try {
+    return new Date(ts).toLocaleTimeString(lang === "bn" ? "bn-BD" : "en-US", {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+  } catch (e) {
+    return "";
+  }
+}
+
+function renderI18n(el) {
+  let vars = {};
+  if (el.dataset.vars) {
+    try { vars = JSON.parse(el.dataset.vars); } catch (e) {}
+  }
+  if (el.dataset.keys) vars.topics = el.dataset.keys.split(",").map(topicLabel).join(", ");
+  el.textContent = fmt(t(el.dataset.i18n), vars);
+}
+
+function setI18n(el, key, vars) {
+  el.dataset.i18n = key;
+  if (vars) el.dataset.vars = JSON.stringify(vars);
+  else delete el.dataset.vars;
+  renderI18n(el);
 }
 
 // ---------- এলিমেন্ট ----------
 const home = document.getElementById("home");
 const chat = document.getElementById("chat");
+const chatBox = document.getElementById("chatBox");
 const ageCheck = document.getElementById("ageCheck");
 const startBtn = document.getElementById("startBtn");
-const onlineCount = document.getElementById("onlineCount");
+const stOnline = document.getElementById("stOnline");
+const stChatting = document.getElementById("stChatting");
+const stWaiting = document.getElementById("stWaiting");
+const chipsEl = document.getElementById("topicChips");
 const statusEl = document.getElementById("status");
 const messagesEl = document.getElementById("messages");
 const typingEl = document.getElementById("typing");
@@ -121,20 +246,50 @@ const nextBtn = document.getElementById("nextBtn");
 const reportBtn = document.getElementById("reportBtn");
 const stopBtn = document.getElementById("stopBtn");
 const soundBtn = document.getElementById("soundBtn");
+const tipsBtn = document.getElementById("tipsBtn");
 const emojiBtn = document.getElementById("emojiBtn");
 const emojiPanel = document.getElementById("emojiPanel");
 const reportModal = document.getElementById("reportModal");
 const reportCancel = document.getElementById("reportCancel");
-
-const REACTIONS = ["👍", "❤️", "😂", "😮", "😢", "🙏"];
-const STATUS_RANK = { pending: 0, sent: 1, delivered: 2, seen: 3 };
+const tipsModal = document.getElementById("tipsModal");
+const tipsOk = document.getElementById("tipsOk");
+const endPanel = document.getElementById("endPanel");
+const endNote = document.getElementById("endNote");
+const endInfo = document.getElementById("endInfo");
+const rematchBtn = document.getElementById("rematchBtn");
+const newChatBtn = document.getElementById("newChatBtn");
+const homeBtn = document.getElementById("homeBtn");
 
 let connected = false;
 let typingTimer = null;
 let lastTypingSent = 0;
-let msgs = {};        // id -> { el, statusEl, reactEl, status, reactions }
+let msgs = {};        // id -> { el, textEl, statusEl, reactEl, status, reactions }
 let pendingSeen = []; // দেখা হয়নি এমন মেসেজের id
 let soundOn = localStorage.getItem("mc_sound") !== "off";
+let selectedTopics = [];
+let rematchAllowed = false;
+let rematchState = "idle"; // idle | sent | incoming
+let rematchInfoKey = null;
+let rematchTimer = null;
+let wasDisconnected = false;
+
+// ---------- থিম ----------
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", theme);
+  document.querySelectorAll(".theme-btn").forEach((b) => {
+    b.textContent = theme === "dark" ? "☀️" : "🌙";
+  });
+  const m = document.querySelector('meta[name="theme-color"]');
+  if (m) m.setAttribute("content", theme === "dark" ? "#07111f" : "#f4f7fb");
+}
+
+document.querySelectorAll(".theme-btn").forEach((b) => {
+  b.addEventListener("click", () => {
+    theme = theme === "dark" ? "light" : "dark";
+    localStorage.setItem("mc_theme", theme);
+    applyTheme();
+  });
+});
 
 // ---------- ভাষা প্রয়োগ ----------
 function renderSound() {
@@ -147,14 +302,15 @@ function applyLang() {
   document.title = lang === "bn"
     ? "MrCaptain - অচেনা কারও সাথে কথা বলুন"
     : "MrCaptain - Talk to a stranger";
-  document.querySelectorAll("[data-i18n]").forEach((el) => {
-    el.textContent = t(el.dataset.i18n);
-  });
+  document.querySelectorAll("[data-i18n]").forEach((el) => renderI18n(el));
   document.querySelectorAll("[data-i18n-ph]").forEach((el) => {
     el.placeholder = t(el.dataset.i18nPh);
   });
   document.querySelectorAll(".lang-btn").forEach((b) => {
     b.textContent = lang === "bn" ? "English" : "বাংলা";
+  });
+  document.querySelectorAll(".time[data-ts]").forEach((el) => {
+    el.textContent = fmtTime(Number(el.dataset.ts));
   });
   Object.keys(msgs).forEach((id) => {
     if (msgs[id].statusEl) msgs[id].statusEl.title = t("ms_" + msgs[id].status);
@@ -168,6 +324,46 @@ document.querySelectorAll(".lang-btn").forEach((b) => {
     localStorage.setItem("mc_lang", lang);
     applyLang();
   });
+});
+
+// ---------- টপিক বাছাই ----------
+try {
+  const saved = JSON.parse(localStorage.getItem("mc_topics") || "[]");
+  if (Array.isArray(saved)) selectedTopics = saved.filter((x) => TOPICS.includes(x)).slice(0, 3);
+} catch (e) {}
+
+TOPICS.forEach((k) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "chip";
+  b.dataset.topic = k;
+  const label = document.createElement("span");
+  label.dataset.i18n = "tp_" + k;
+  const cnt = document.createElement("span");
+  cnt.className = "chip-count";
+  b.appendChild(label);
+  b.appendChild(cnt);
+  chipsEl.appendChild(b);
+});
+
+function renderChips() {
+  chipsEl.querySelectorAll(".chip").forEach((b) => {
+    b.classList.toggle("on", selectedTopics.includes(b.dataset.topic));
+  });
+}
+
+chipsEl.addEventListener("click", (e) => {
+  const b = e.target.closest(".chip");
+  if (!b) return;
+  const k = b.dataset.topic;
+  if (selectedTopics.includes(k)) {
+    selectedTopics = selectedTopics.filter((x) => x !== k);
+  } else {
+    if (selectedTopics.length >= 3) selectedTopics.shift();
+    selectedTopics.push(k);
+  }
+  localStorage.setItem("mc_topics", JSON.stringify(selectedTopics));
+  renderChips();
 });
 
 // ---------- সাউন্ড ----------
@@ -268,10 +464,35 @@ reportModal.addEventListener("click", (e) => {
   }
 });
 
+// ---------- নিরাপত্তা টিপস ----------
+let tipsAfter = null;
+
+function tipsSeen() {
+  try { return localStorage.getItem("mc_tips_seen") === "1"; } catch (e) { return false; }
+}
+
+function showTips(after) {
+  tipsAfter = after || null;
+  tipsModal.classList.remove("hidden");
+}
+
+function closeTips() {
+  tipsModal.classList.add("hidden");
+  try { localStorage.setItem("mc_tips_seen", "1"); } catch (e) {}
+  const f = tipsAfter;
+  tipsAfter = null;
+  if (f) f();
+}
+
+tipsOk.addEventListener("click", closeTips);
+tipsModal.addEventListener("click", (e) => {
+  if (e.target === tipsModal) closeTips();
+});
+tipsBtn.addEventListener("click", () => showTips(null));
+
 // ---------- মেসেজ দেখানো ----------
 function setStatusText(key) {
-  statusEl.dataset.i18n = key;
-  statusEl.textContent = t(key);
+  setI18n(statusEl, key);
 }
 
 function makeId() {
@@ -279,11 +500,11 @@ function makeId() {
   return Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
 }
 
-function addSystem(key) {
+function addSystem(key, vars, topicKeys) {
   const div = document.createElement("div");
   div.className = "msg system";
-  div.dataset.i18n = key;
-  div.textContent = t(key);
+  if (topicKeys && topicKeys.length) div.dataset.keys = topicKeys.join(",");
+  setI18n(div, key, vars);
   messagesEl.appendChild(div);
   messagesEl.scrollTop = messagesEl.scrollHeight;
 }
@@ -291,13 +512,13 @@ function addSystem(key) {
 function addWarn(key) {
   const div = document.createElement("div");
   div.className = "msg warn";
-  div.dataset.i18n = key;
-  div.textContent = t(key);
+  setI18n(div, key);
   messagesEl.appendChild(div);
   messagesEl.scrollTop = messagesEl.scrollHeight;
 }
 
 function addChatMessage(id, text, mine) {
+  const ts = Date.now();
   const div = document.createElement("div");
   div.className = "msg " + (mine ? "me" : "them");
   div.dataset.id = id;
@@ -309,24 +530,30 @@ function addChatMessage(id, text, mine) {
   const reactEl = document.createElement("div");
   reactEl.className = "reactions";
 
-  div.appendChild(textEl);
-  div.appendChild(reactEl);
+  const meta = document.createElement("div");
+  meta.className = "meta";
+  const timeEl = document.createElement("span");
+  timeEl.className = "time";
+  timeEl.dataset.ts = String(ts);
+  timeEl.textContent = fmtTime(ts);
+  meta.appendChild(timeEl);
 
   let statusElement = null;
   if (mine) {
-    const meta = document.createElement("div");
-    meta.className = "meta";
     statusElement = document.createElement("span");
     statusElement.className = "status";
     meta.appendChild(statusElement);
-    div.appendChild(meta);
   }
 
+  div.appendChild(textEl);
+  div.appendChild(reactEl);
+  div.appendChild(meta);
   messagesEl.appendChild(div);
   messagesEl.scrollTop = messagesEl.scrollHeight;
 
   msgs[id] = {
     el: div,
+    textEl,
     statusEl: statusElement,
     reactEl,
     status: "pending",
@@ -407,12 +634,95 @@ function resetChat() {
   reportModal.classList.add("hidden");
 }
 
+// ---------- চ্যাট শেষের প্যানেল ও "আবার কথা বলতে চাই" ----------
+function renderRematch() {
+  rematchBtn.classList.toggle("hidden", !rematchAllowed);
+  if (rematchState === "sent") {
+    setI18n(rematchBtn, "rematch_sent");
+    rematchBtn.disabled = true;
+  } else if (rematchState === "incoming") {
+    setI18n(rematchBtn, "rematch_accept");
+    rematchBtn.disabled = false;
+  } else {
+    setI18n(rematchBtn, "rematch");
+    rematchBtn.disabled = false;
+  }
+  if (rematchInfoKey) {
+    setI18n(endInfo, rematchInfoKey);
+    endInfo.classList.remove("hidden");
+  } else {
+    endInfo.classList.add("hidden");
+  }
+}
+
+function showEnded(noteKey, canRematch) {
+  setConnected(false);
+  closePickers();
+  reportModal.classList.add("hidden");
+  typingEl.classList.add("hidden");
+  setStatusText("st_ended");
+  setI18n(endNote, noteKey);
+
+  rematchState = "idle";
+  rematchInfoKey = null;
+  rematchAllowed = !!canRematch;
+  clearTimeout(rematchTimer);
+  if (canRematch) {
+    rematchTimer = setTimeout(() => {
+      rematchAllowed = false;
+      rematchState = "idle";
+      rematchInfoKey = null;
+      renderRematch();
+    }, REMATCH_MS);
+  }
+  renderRematch();
+
+  chatBox.classList.add("ended");
+  endPanel.classList.remove("hidden");
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+}
+
+function hideEnded() {
+  clearTimeout(rematchTimer);
+  chatBox.classList.remove("ended");
+  endPanel.classList.add("hidden");
+}
+
+rematchBtn.addEventListener("click", () => {
+  socket.emit("rematch");
+  if (rematchState === "idle") {
+    rematchState = "sent";
+    renderRematch();
+  }
+});
+
+newChatBtn.addEventListener("click", () => startSearch());
+
+function goHome() {
+  socket.emit("leave");
+  setConnected(false);
+  hideEnded();
+  resetChat();
+  chat.classList.add("hidden");
+  home.classList.remove("hidden");
+}
+homeBtn.addEventListener("click", goHome);
+
+// ---------- চ্যাট শুরু ----------
 function startSearch() {
+  hideEnded();
   resetChat();
   setConnected(false);
   setStatusText("st_searching");
   addSystem("sys_searching");
-  socket.emit("find");
+  socket.emit("find", { topics: selectedTopics });
+}
+
+function enterChat() {
+  getAudio(); // ব্রাউজারে সাউন্ড চালুর অনুমতি
+  home.classList.add("hidden");
+  chat.classList.remove("hidden");
+  startSearch();
 }
 
 // ---------- বাটন ----------
@@ -421,20 +731,19 @@ ageCheck.addEventListener("change", () => {
 });
 
 startBtn.addEventListener("click", () => {
-  getAudio(); // ব্রাউজারে সাউন্ড চালুর অনুমতি
-  home.classList.add("hidden");
-  chat.classList.remove("hidden");
-  startSearch();
+  if (!tipsSeen()) showTips(enterChat);
+  else enterChat();
 });
 
 nextBtn.addEventListener("click", startSearch);
 
 stopBtn.addEventListener("click", () => {
-  socket.emit("leave");
-  setConnected(false);
-  resetChat();
-  chat.classList.add("hidden");
-  home.classList.remove("hidden");
+  if (connected) {
+    socket.emit("end");
+    showEnded("end_note_me", true);
+  } else {
+    goHome();
+  }
 });
 
 function sendMessage() {
@@ -447,6 +756,8 @@ function sendMessage() {
   socket.emit("message", { id, text }, (res) => {
     if (res && res.ok) {
       updateStatus(id, "sent");
+      const m = msgs[id];
+      if (m && typeof res.text === "string" && res.text !== text) m.textEl.textContent = res.text;
     } else {
       const m = msgs[id];
       if (m) { m.el.remove(); delete msgs[id]; }
@@ -524,14 +835,30 @@ window.addEventListener("focus", flushSeen);
 document.addEventListener("visibilitychange", flushSeen);
 
 // ---------- সার্ভার থেকে আসা ইভেন্ট ----------
-socket.on("online", (n) => (onlineCount.textContent = n));
+socket.on("stats", (s) => {
+  stOnline.textContent = s.online;
+  stChatting.textContent = s.chatting;
+  stWaiting.textContent = s.waiting;
+  chipsEl.querySelectorAll(".chip").forEach((b) => {
+    const n = (s.topics && s.topics[b.dataset.topic]) || 0;
+    b.querySelector(".chip-count").textContent = n > 0 ? String(n) : "";
+  });
+});
 
 socket.on("waiting", () => setStatusText("st_waiting"));
 
-socket.on("matched", () => {
-  resetChat();
-  addSystem("sys_matched");
-  addSystem("sys_hint");
+socket.on("matched", (info) => {
+  info = info || {};
+  hideEnded();
+  if (info.rematch) {
+    pendingSeen = [];
+    addSystem("sys_rematched");
+  } else {
+    resetChat();
+    addSystem("sys_matched");
+    if (info.topics && info.topics.length) addSystem("sys_common", null, info.topics);
+    addSystem("sys_hint");
+  }
   setStatusText("st_connected");
   setConnected(true);
   soundMatched();
@@ -564,21 +891,55 @@ socket.on("typing", () => {
   typingTimer = setTimeout(() => typingEl.classList.add("hidden"), 2000);
 });
 
-socket.on("partner_left", () => {
+socket.on("partner_left", (info) => {
+  const reason = info && info.reason;
+  const noteMap = { end: "end_note_end", next: "end_note_next", banned: "end_note_banned" };
+  showEnded(noteMap[reason] || "end_note_left", reason === "end");
+});
+
+socket.on("rematch_requested", () => {
+  if (!chatBox.classList.contains("ended") || !rematchAllowed) return;
+  rematchState = "incoming";
+  rematchInfoKey = "rematch_incoming";
+  renderRematch();
+  soundMessage();
+});
+
+socket.on("rematch_unavailable", () => {
+  rematchAllowed = false;
+  rematchState = "idle";
+  rematchInfoKey = "rematch_unavail";
+  renderRematch();
+});
+
+socket.on("banned", ({ minutes }) => {
   setConnected(false);
-  closePickers();
-  reportModal.classList.add("hidden");
+  hideEnded();
   typingEl.classList.add("hidden");
-  setStatusText("st_ended");
-  addSystem("sys_left");
+  setStatusText("st_banned");
+  addSystem("sys_banned", { m: minutes });
 });
 
 socket.on("reported", () => addSystem("sys_reported"));
 
 socket.on("disconnect", () => {
+  wasDisconnected = true;
   setConnected(false);
   setStatusText("st_disconnected");
 });
 
-// প্রথমবার লোড হলে ভাষা প্রয়োগ
+socket.on("connect", () => {
+  if (!wasDisconnected) return;
+  wasDisconnected = false;
+  if (!chat.classList.contains("hidden")) {
+    hideEnded();
+    setConnected(false);
+    setStatusText("st_ended");
+    addSystem("sys_reconnected");
+  }
+});
+
+// ---------- শুরুতে ----------
+renderChips();
+applyTheme();
 applyLang();
