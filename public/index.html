@@ -5,14 +5,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#07111f" />
-  <title>Hexa's Strangers</title>
-  <link rel="icon" href="logo.png" />
+  <title>Talk2Strangers</title>
   <script>
-    try {
-      if (localStorage.getItem("ha_theme") === "light") {
-        document.documentElement.setAttribute("data-theme", "light");
-      }
-    } catch (e) { }
+    try { if (localStorage.getItem("ha_theme") === "light") document.documentElement.setAttribute("data-theme", "light"); } catch (e) { }
   </script>
   <link rel="stylesheet" href="style.css" />
   <style>
@@ -20,88 +15,201 @@
       width: min(560px, 94vw) !important;
       max-width: 560px !important;
       padding: 36px 34px !important;
-      box-sizing: border-box !important;
-    }
-
-    .card .logo {
-      width: 240px !important;
-      height: auto !important;
-      max-width: 80% !important;
-      object-fit: contain !important;
-      display: block;
-      margin: 0 auto;
+      box-sizing: border-box !important
     }
 
     .chat-box {
-      width: min(760px, 96vw) !important;
-      max-width: 760px !important;
+      width: min(560px, 96vw) !important;
+      max-width: 560px !important
     }
 
-    .brand-sm .logo.sm {
-      width: 110px !important;
-      height: auto !important;
-      object-fit: contain !important;
+    .logo-svg {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px
     }
 
-    @media (max-width: 600px) {
+    .logo-svg svg {
+      flex: none;
+      filter: drop-shadow(0 6px 14px rgba(8, 145, 178, .35))
+    }
+
+    .logo-svg .lt {
+      font-weight: 800;
+      letter-spacing: -.5px;
+      color: #fff
+    }
+
+    .logo-svg .lt .two {
+      color: #22d3ee
+    }
+
+    .logo-svg .lt .str {
+      background: linear-gradient(90deg, #38bdf8, #2563eb);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent
+    }
+
+    .logo-svg.big svg {
+      width: 74px;
+      height: auto
+    }
+
+    .logo-svg.big .lt {
+      font-size: 34px
+    }
+
+    .logo-svg.sm svg {
+      width: 42px;
+      height: auto
+    }
+
+    .logo-svg.sm .lt {
+      font-size: 19px
+    }
+
+    [data-theme="light"] .logo-svg .lt {
+      color: #0f172a
+    }
+
+    .icon-btn svg {
+      width: 19px;
+      height: 19px;
+      display: block;
+      margin: auto
+    }
+
+    .ic {
+      display: inline-flex;
+      flex: none
+    }
+
+    .ic svg {
+      width: 16px;
+      height: 16px
+    }
+
+    [data-icon] {
+      display: inline-flex !important;
+      align-items: center;
+      gap: 7px;
+      justify-content: center
+    }
+
+    .chip [data-icon] {
+      gap: 6px
+    }
+
+    .chip .ic svg {
+      width: 15px;
+      height: 15px
+    }
+
+    .stat span[data-icon] {
+      gap: 5px
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      flex: none
+    }
+
+    .dot.g {
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e
+    }
+
+    .dot.b {
+      background: #38bdf8;
+      box-shadow: 0 0 8px #38bdf8
+    }
+
+    .dot.y {
+      background: #facc15;
+      box-shadow: 0 0 8px #facc15
+    }
+
+    @media(max-width:600px) {
       .card {
-        padding: 26px 20px !important;
+        padding: 26px 20px !important
       }
 
-      .card .logo {
-        width: 190px !important;
+      .logo-svg.big svg {
+        width: 56px
+      }
+
+      .logo-svg.big .lt {
+        font-size: 26px
       }
     }
   </style>
 </head>
 
 <body>
-
   <div id="home" class="screen">
     <div class="top-bar">
-      <button class="theme-btn icon-btn" type="button">☀</button>
+      <button class="theme-btn icon-btn" type="button" aria-label="Theme">☀</button>
       <button class="lang-btn" type="button">English</button>
     </div>
-
     <div class="card">
-      <img class="logo" src="logo.png" alt="Hexa's Strangers logo" />
-      <h1>Hexa's Strangers</h1>
-      <p class="tagline" data-i18n="tagline"></p>
-
-      <div class="stats">
-        <div class="stat"><b id="stOnline">0</b><span data-i18n="stat_online"></span></div>
-        <div class="stat"><b id="stChatting">0</b><span data-i18n="stat_chatting"></span></div>
-        <div class="stat"><b id="stWaiting">0</b><span data-i18n="stat_waiting"></span></div>
+      <div class="logo-svg big">
+        <svg viewBox="0 0 64 48">
+          <defs>
+            <linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#60a5fa" />
+              <stop offset="1" stop-color="#1d4ed8" />
+            </linearGradient>
+            <linearGradient id="lg2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#67e8f9" />
+              <stop offset=".55" stop-color="#22d3ee" />
+              <stop offset="1" stop-color="#0284c7" />
+            </linearGradient>
+          </defs>
+          <path d="M24 3h32a7 7 0 0 1 7 7v15a7 7 0 0 1-7 7H40l-11 9.5V32h-5a7 7 0 0 1-7-7V10a7 7 0 0 1 7-7z"
+            fill="url(#lg1)" opacity=".5" />
+          <path d="M9 13h32a7 7 0 0 1 7 7v15a7 7 0 0 1-7 7H25l-11 9.5V42H9a7 7 0 0 1-7-7V20a7 7 0 0 1 7-7z"
+            fill="url(#lg2)" />
+          <ellipse cx="25" cy="19" rx="17" ry="4.5" fill="#fff" opacity=".28" />
+          <circle cx="17" cy="27.5" r="3.1" fill="#fff" />
+          <circle cx="27" cy="27.5" r="3.1" fill="#fff" opacity=".85" />
+          <circle cx="37" cy="27.5" r="3.1" fill="#fff" opacity=".65" />
+        </svg>
+        <span class="lt">Talk<span class="two">2</span><span class="str">Strangers</span></span>
       </div>
-
+      <p class="tagline" data-i18n="tagline">প্রোফাইল ছাড়াই অচেনা কারও সাথে কথা বলুন</p>
+      <div class="stats">
+        <div class="stat"><b id="stOnline">0</b><span data-i18n="stat_online" data-icon="dot_g">অনলাইন</span></div>
+        <div class="stat"><b id="stChatting">0</b><span data-i18n="stat_chatting" data-icon="dot_b">চ্যাটে আছেন</span>
+        </div>
+        <div class="stat"><b id="stWaiting">0</b><span data-i18n="stat_waiting" data-icon="dot_y">অপেক্ষায়</span></div>
+      </div>
       <div class="topics">
-        <h3 data-i18n="topics_title"></h3>
-        <p class="hint" data-i18n="topics_hint"></p>
+        <h3 data-i18n="topics_title" data-icon="target">পছন্দের টপিক (ঐচ্ছিক)</h3>
+        <p class="hint" data-i18n="topics_hint">সর্বোচ্চ ৩টি বাছুন। একই টপিকের কাউকে আগে খোঁজা হবে, না পেলে ১২ সেকেন্ড
+          পর যে কারও সাথে যুক্ত হবেন।</p>
         <div id="topicChips" class="chips"></div>
       </div>
-
       <div class="rules">
-        <h3 data-i18n="rules_title"></h3>
+        <h3 data-i18n="rules_title" data-icon="shield">নিয়মাবলি</h3>
         <ul>
-          <li data-i18n="r1"></li>
-          <li data-i18n="r2"></li>
-          <li data-i18n="r3"></li>
-          <li data-i18n="r4"></li>
+          <li data-i18n="r1">ফোন নাম্বার, সোশ্যাল মিডিয়া আইডি বা লিংক শেয়ার করা যাবে না</li>
+          <li data-i18n="r2">বিজ্ঞাপন, স্ক্যাম ও বেটিং সাইটের প্রচার নিষিদ্ধ</li>
+          <li data-i18n="r3">গালিগালাজ, হয়রানি ও অশ্লীল কথা বলা যাবে না</li>
+          <li data-i18n="r4">কেউ বিরক্ত করলে "রিপোর্ট" বাটন চাপুন</li>
         </ul>
       </div>
-
-      <label class="agree">
-        <input type="checkbox" id="ageCheck" />
-        <span data-i18n="agree"></span>
-      </label>
-
-      <button id="startBtn" disabled data-i18n="start"></button>
-
+      <label class="agree"><input type="checkbox" id="ageCheck" /><span data-i18n="agree">আমার বয়স ১৮ বছর বা তার বেশি
+          এবং আমি নিয়মাবলি মেনে চলব</span></label>
+      <button id="startBtn" disabled data-i18n="start" data-icon="chat">চ্যাট শুরু করুন</button>
       <div class="footer">
-        <div>Powered by <strong>SP-145</strong></div>
-        <div style="margin-top:8px;">Founder &amp; CEO</div>
+        <div>Founder &amp; CEO</div>
         <strong>Abu Bakar Siddique</strong>
-        <div style="margin-top:8px;">© Hexa's. All rights reserved.</div>
+        <div style="margin-top:8px;">© Talk2Strangers. All rights reserved.</div>
       </div>
     </div>
   </div>
@@ -110,47 +218,75 @@
     <div class="chat-box" id="chatBox">
       <div class="chat-header">
         <div class="brand-sm">
-          <img class="logo sm" src="logo.png" alt="Hexa's Strangers logo" />
+          <div class="logo-svg sm">
+            <svg viewBox="0 0 64 48">
+              <defs>
+                <linearGradient id="lg3" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#60a5fa" />
+                  <stop offset="1" stop-color="#1d4ed8" />
+                </linearGradient>
+                <linearGradient id="lg4" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#67e8f9" />
+                  <stop offset=".55" stop-color="#22d3ee" />
+                  <stop offset="1" stop-color="#0284c7" />
+                </linearGradient>
+              </defs>
+              <path d="M24 3h32a7 7 0 0 1 7 7v15a7 7 0 0 1-7 7H40l-11 9.5V32h-5a7 7 0 0 1-7-7V10a7 7 0 0 1 7-7z"
+                fill="url(#lg3)" opacity=".5" />
+              <path d="M9 13h32a7 7 0 0 1 7 7v15a7 7 0 0 1-7 7H25l-11 9.5V42H9a7 7 0 0 1-7-7V20a7 7 0 0 1 7-7z"
+                fill="url(#lg4)" />
+              <ellipse cx="25" cy="19" rx="17" ry="4.5" fill="#fff" opacity=".28" />
+              <circle cx="17" cy="27.5" r="3.1" fill="#fff" />
+              <circle cx="27" cy="27.5" r="3.1" fill="#fff" opacity=".85" />
+              <circle cx="37" cy="27.5" r="3.1" fill="#fff" opacity=".65" />
+            </svg>
+            <span class="lt">Talk<span class="two">2</span><span class="str">Strangers</span></span>
+          </div>
           <div class="brand-text">
-            <div class="brand-name">Hexa's Strangers</div>
-            <div id="status" class="status-line" data-i18n="st_searching"></div>
+            <div id="status" class="status-line" data-i18n="st_searching">কাউকে খোঁজা হচ্ছে...</div>
           </div>
         </div>
         <div class="header-actions">
-          <button id="tipsBtn" class="icon-btn" type="button">🛡</button>
-          <button class="theme-btn icon-btn" type="button">☀</button>
-          <button id="soundBtn" class="icon-btn" type="button">🔔</button>
+          <button id="tipsBtn" class="icon-btn" type="button" aria-label="Safety tips"><svg viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg></button>
+          <button class="theme-btn icon-btn" type="button" aria-label="Theme">☀</button>
+          <button id="soundBtn" class="icon-btn" type="button" aria-label="Sound">🔔</button>
           <button class="lang-btn" type="button">English</button>
         </div>
       </div>
-
       <div id="messages"></div>
-
-      <div id="typing" class="typing hidden">
-        <span class="dots"><i></i><i></i><i></i></span>
-        <span data-i18n="typing"></span>
-      </div>
-
+      <div id="typing" class="typing hidden"><span class="dots"><i></i><i></i><i></i></span><span data-i18n="typing">অপর
+          পাশের জন লিখছে...</span></div>
       <div class="chat-input">
         <div id="emojiPanel" class="emoji-panel hidden"></div>
-        <button id="emojiBtn" class="emoji-btn" type="button" disabled>😊</button>
-        <input type="text" id="msgInput" data-i18n-ph="placeholder" maxlength="500" autocomplete="off" disabled />
-        <button id="sendBtn" disabled data-i18n="send"></button>
+        <button id="emojiBtn" class="emoji-btn" type="button" disabled><svg viewBox="0 0 24 24" width="22" height="22"
+            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M8 14s1.5 2 4 2 4-2 4-2" />
+            <line x1="9" x2="9.01" y1="9" y2="9" />
+            <line x1="15" x2="15.01" y1="9" y2="9" />
+          </svg></button>
+        <input type="text" id="msgInput" data-i18n-ph="placeholder" placeholder="মেসেজ লিখুন..." maxlength="500"
+          autocomplete="off" disabled />
+        <button id="sendBtn" disabled data-i18n="send" data-icon="send">পাঠান</button>
       </div>
-
       <div class="chat-actions">
-        <button id="nextBtn" data-i18n="next"></button>
-        <button id="reportBtn" class="danger" data-i18n="report"></button>
-        <button id="stopBtn" class="secondary" data-i18n="stop"></button>
+        <button id="nextBtn" data-i18n="next" data-icon="next">পরের জন</button>
+        <button id="reportBtn" class="danger" data-i18n="report" data-icon="flag">রিপোর্ট</button>
+        <button id="stopBtn" class="secondary" data-i18n="stop" data-icon="stop">শেষ করুন</button>
       </div>
-
       <div id="endPanel" class="end-panel hidden">
         <div id="endNote" class="end-note"></div>
         <div id="endInfo" class="end-info hidden"></div>
         <div class="end-actions">
-          <button id="rematchBtn" type="button" class="hidden"></button>
-          <button id="newChatBtn" type="button" class="secondary" data-i18n="new_chat"></button>
-          <button id="homeBtn" type="button" class="secondary" data-i18n="go_home"></button>
+          <button id="rematchBtn" type="button" class="hidden" data-icon="refresh">আবার কথা বলতে চাই</button>
+          <button id="newChatBtn" type="button" class="secondary" data-i18n="new_chat" data-icon="next">নতুন
+            চ্যাট</button>
+          <button id="homeBtn" type="button" class="secondary" data-i18n="go_home" data-icon="home">হোম</button>
         </div>
       </div>
     </div>
@@ -158,29 +294,29 @@
 
   <div id="reportModal" class="modal hidden">
     <div class="modal-box">
-      <h3 data-i18n="report_title"></h3>
+      <h3 data-i18n="report_title" data-icon="flag">রিপোর্টের কারণ বাছাই করুন</h3>
       <div class="reason-list">
-        <button type="button" data-reason="spam" data-i18n="rp_spam"></button>
-        <button type="button" data-reason="abuse" data-i18n="rp_abuse"></button>
-        <button type="button" data-reason="obscene" data-i18n="rp_obscene"></button>
-        <button type="button" data-reason="scam" data-i18n="rp_scam"></button>
-        <button type="button" data-reason="other" data-i18n="rp_other"></button>
+        <button type="button" data-reason="spam" data-i18n="rp_spam">স্প্যাম / বিজ্ঞাপন</button>
+        <button type="button" data-reason="abuse" data-i18n="rp_abuse">গালিগালাজ / হয়রানি</button>
+        <button type="button" data-reason="obscene" data-i18n="rp_obscene">অশ্লীল কথা</button>
+        <button type="button" data-reason="scam" data-i18n="rp_scam">স্ক্যাম / বেটিং / যোগাযোগের তথ্য চাওয়া</button>
+        <button type="button" data-reason="other" data-i18n="rp_other">অন্য কারণ</button>
       </div>
-      <button id="reportCancel" class="cancel" type="button" data-i18n="cancel"></button>
+      <button id="reportCancel" class="cancel" type="button" data-i18n="cancel">বাতিল</button>
     </div>
   </div>
 
   <div id="tipsModal" class="modal hidden">
     <div class="modal-box">
-      <h3 data-i18n="tips_title"></h3>
+      <h3 data-i18n="tips_title" data-icon="shield">নিরাপত্তা টিপস</h3>
       <ul class="tips-list">
-        <li data-i18n="tip1"></li>
-        <li data-i18n="tip2"></li>
-        <li data-i18n="tip3"></li>
-        <li data-i18n="tip4"></li>
-        <li data-i18n="tip5"></li>
+        <li data-i18n="tip1">নিজের আসল নাম, ঠিকানা, স্কুল/অফিস বা ছবি শেয়ার করবেন না।</li>
+        <li data-i18n="tip2">কেউ টাকা, মোবাইল ব্যাংকিং নাম্বার বা ওটিপি চাইলে দেবেন না, এটা স্ক্যাম।</li>
+        <li data-i18n="tip3">অচেনা কারও সাথে দেখা করার প্রস্তাবে রাজি হবেন না।</li>
+        <li data-i18n="tip4">কেউ অস্বস্তিকর কথা বললে সাথে সাথে "রিপোর্ট" করে "পরের জন" চাপুন।</li>
+        <li data-i18n="tip5">কেউ নিজেকে ১৮ বছরের কম বয়সী বললে চ্যাট বন্ধ করে দিন।</li>
       </ul>
-      <button id="tipsOk" type="button" data-i18n="tips_ok"></button>
+      <button id="tipsOk" type="button" data-i18n="tips_ok">বুঝেছি</button>
     </div>
   </div>
 
